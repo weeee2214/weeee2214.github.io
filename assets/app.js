@@ -1345,6 +1345,21 @@
   /* ── 切換章節、翻頁器與手勢滑動 ──────────────────────────── */
   let pagerCounterEl = null;
 
+  function scrollToChapterTop() {
+    if (window.innerWidth < 860) {
+      const card = document.getElementById("deck-card");
+      if (card) {
+        const targetTop = Math.max(
+          0,
+          Math.round(window.scrollY + card.getBoundingClientRect().top - 12)
+        );
+        window.scrollTo(0, targetTop);
+        return;
+      }
+    }
+    window.scrollTo(0, 0);
+  }
+
   function setChapter(id, options) {
     const opts = options || {};
     const targetIdx = chapterOrder.indexOf(id);
@@ -1391,6 +1406,10 @@
         window.location.hash = id;
       }
     }
+
+    if (opts.scrollTop) {
+      scrollToChapterTop();
+    }
   }
 
   function stepChapter(delta) {
@@ -1399,7 +1418,8 @@
     setChapter(chapterOrder[nextIdx], {
       direction: delta < 0 ? "prev" : "next",
       updateHash: true,
-      animate: true
+      animate: true,
+      scrollTop: true
     });
   }
 
@@ -1616,7 +1636,7 @@
           "aria-selected": "false",
           tabindex: "-1",
           onClick: function () {
-            setChapter(id, { updateHash: true, animate: true });
+            setChapter(id, { updateHash: true, animate: true, scrollTop: true });
           }
         },
         [
@@ -1646,13 +1666,7 @@
           "aria-controls": "panel-" + id,
           "aria-selected": "false",
           onClick: function () {
-            setChapter(id, { updateHash: true, animate: true });
-            if (window.innerWidth < 860) {
-              const card = document.getElementById("deck-card");
-              if (card && card.getBoundingClientRect().top < -20) {
-                card.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
-              }
-            }
+            setChapter(id, { updateHash: true, animate: true, scrollTop: true });
           }
         },
         [
@@ -1693,33 +1707,7 @@
       )
     );
 
-    // 觸控左右滑動翻頁（僅水平滑動明顯大於垂直捲動時觸發）
-    let touchStartX = 0;
-    let touchStartY = 0;
-    let tracking = false;
-    viewportEl.addEventListener(
-      "touchstart",
-      function (event) {
-        if (event.touches.length !== 1) return;
-        touchStartX = event.touches[0].clientX;
-        touchStartY = event.touches[0].clientY;
-        tracking = true;
-      },
-      { passive: true }
-    );
-    viewportEl.addEventListener(
-      "touchend",
-      function (event) {
-        if (!tracking || event.changedTouches.length !== 1) return;
-        tracking = false;
-        const dx = event.changedTouches[0].clientX - touchStartX;
-        const dy = event.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4) {
-          stepChapter(dx < 0 ? 1 : -1);
-        }
-      },
-      { passive: true }
-    );
+    // 手機版統一透過底部導覽列與「上一頁／下一頁」按鈕切換章節，避免滑動閱讀時誤觸翻頁
   }
 
   function renderFooter() {
@@ -1754,12 +1742,12 @@
 
   const initialHash = window.location.hash.replace(/^#/, "");
   const initialId = chapterOrder.indexOf(initialHash) !== -1 ? initialHash : chapterOrder[0];
-  setChapter(initialId, { updateHash: false, animate: false });
+  setChapter(initialId, { updateHash: false, animate: false, scrollTop: false });
 
   window.addEventListener("hashchange", function () {
     const id = window.location.hash.replace(/^#/, "");
     if (chapterOrder.indexOf(id) !== -1) {
-      setChapter(id, { updateHash: false, animate: true });
+      setChapter(id, { updateHash: false, animate: true, scrollTop: true });
     }
   });
 })();
