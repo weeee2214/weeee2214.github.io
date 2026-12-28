@@ -23,7 +23,7 @@
 window.SITE_CONFIG = {
   // ── 網頁基本資訊與頂部計日列 ────────────────────────────
   meta: {
-    pageTitle: "鳥｜飛鳥 · 夢幻鳥巢自介誌",
+    pageTitle: "飛鳥的電子名片",
     description: "鳥｜飛鳥的個人自介誌｜崩鐵波提歐夢女・巡海游俠推",
     faviconEmoji: "🪶",
     // 計日器設定（修改 startDate 即可更改起始日，支援 YYYY-MM-DD 或 YYYY/MM/DD）
