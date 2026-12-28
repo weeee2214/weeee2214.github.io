@@ -3,7 +3,6 @@
 
   const SVG_NS = "http://www.w3.org/2000/svg";
 
-  /* ── 內建向量圖示（皆含明確 SVG 命名空間）───────────────── */
   const ICONS = {
     sun:
       '<svg xmlns="http://www.w3.org/2000/svg" class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>',
@@ -92,7 +91,6 @@
 
   const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ── 安全 DOM 與網址工具 ─────────────────────────────────── */
   function el(tag, attrs, children) {
     const node = document.createElement(tag);
     if (attrs) {
@@ -180,7 +178,6 @@
     link.setAttribute("href", "data:image/svg+xml," + encodeURIComponent(svg));
   }
 
-  /* ── 讀取設定與檢查 ──────────────────────────────────────── */
   const config = window.SITE_CONFIG;
   const topBarEl = document.getElementById("top-bar");
   const posterEl = document.getElementById("poster-spine");
@@ -212,7 +209,6 @@
     }
   }
 
-  /* ── 輕量環境光點畫布（Ambient Canvas）──────────────────── */
   const ambientState = {
     palette: MOODS[0].particles,
     pointerX: 0,
@@ -301,7 +297,6 @@
     }
   }
 
-  /* ── Toast 與一鍵複製 ───────────────────────────────────── */
   let toastTimer = null;
 
   function showToast(message) {
@@ -365,7 +360,6 @@
     });
   }
 
-  /* ── 光影主題切換 ────────────────────────────────────────── */
   const moodButtons = [];
   let posterImgEl = null;
 
@@ -398,7 +392,6 @@
     });
   }
 
-  /* ── 頂部期刊資訊列與即時時鐘 ────────────────────────────── */
   function formatClock() {
     const meta = config.meta || {};
     const tz = meta.timeZone || "Asia/Taipei";
@@ -530,7 +523,6 @@
     }, 30000);
   }
 
-  /* ── 左側藝術海報封面與細微 3D 傾角 ──────────────────────── */
   function renderPoster() {
     const p = config.profile || {};
     posterEl.textContent = "";
@@ -604,7 +596,6 @@
     }
   }
 
-  /* ── 五章節建構與共用的圖片燈箱 ──────────────────────────── */
   const lightboxEl = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   const lightboxTitle = document.getElementById("lightbox-title");
@@ -1342,7 +1333,6 @@
     return section;
   }
 
-  /* ── 切換章節、翻頁器與手勢滑動 ──────────────────────────── */
   let pagerCounterEl = null;
 
   function scrollToChapterTop() {
@@ -1707,7 +1697,6 @@
       )
     );
 
-    // 手機版統一透過底部導覽列與「上一頁／下一頁」按鈕切換章節，避免滑動閱讀時誤觸翻頁
   }
 
   function renderFooter() {
@@ -1719,7 +1708,6 @@
     );
   }
 
-  // 全域鍵盤左右鍵翻頁（避開輸入元件）
   document.addEventListener("keydown", function (event) {
     const tag = (event.target && event.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -1731,7 +1719,6 @@
     }
   });
 
-  /* ── 初始化 ──────────────────────────────────────────────── */
   renderTopBar();
   renderPoster();
   renderDeckAndNav();

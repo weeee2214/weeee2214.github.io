@@ -1,32 +1,8 @@
-/**
- * ============================================================
- *  鳥｜飛鳥 · 夢幻鳥巢自介誌設定檔（config.js）
- * ============================================================
- *
- *  使用說明：
- *  1. 文字、連結、推坑筆記、安定名單、圖片與主題都在這裡修改。
- *     存檔後重新整理網頁就會套用！
- *  2. 更換封面海報 / 相簿圖片：
- *     把圖片放進 assets/images/ 資料夾（支援 .jpg / .png / .webp / .svg），
- *     在下方 profile.posterImage 或 chapters.links.gallery 填入對應路徑。
- *  3. 預設光影主題（theme.preset）：
- *     - "morning"  （日和粉彩：明亮溫暖象牙紙感，預設）
- *     - "dusk"     （暮光粉彩：煙燻紫粉與柔和玻璃質感）
- *     - "midnight" （星夜靜謐：深邃藍夜與微光閱讀感）
- *  4. 連結圖示 icon 可選：
- *     "facebook" | "x" | "instagram" | "plurk" | "threads" | "pixiv" |
- *     "discord" | "youtube" | "tiktok" | "github" | "mail" | "at" |
- *     "globe" | "music" | "shop" | "heart" | "sparkle"
- *  5. 連結項目填入 copyText: "要複製的帳號" 就會變成一鍵複製按鈕。
- */
-
 window.SITE_CONFIG = {
-  // ── 網頁基本資訊與頂部計日列 ────────────────────────────
   meta: {
     pageTitle: "飛鳥的電子名片",
     description: "鳥｜飛鳥的個人自介誌｜崩鐵波提歐夢女・巡海游俠推",
     faviconEmoji: "🪶",
-    // 計日器設定（修改 startDate 即可更改起始日，支援 YYYY-MM-DD 或 YYYY/MM/DD）
     dayCounter: {
       startDate: "2026-11-20",
       label: "SINCE 2026/11/20"
@@ -35,23 +11,15 @@ window.SITE_CONFIG = {
     timeLabel: "TW"
   },
 
-  // ── 主題與動態背景設定 ──────────────────────────────────
   theme: {
-    // 固定使用「暮光」（可選："morning" | "dusk" | "midnight"）
     preset: "dusk",
-    // 是否啟用背景緩慢飄浮的光點微粒
     enableParticles: true,
-    // 是否在頂部顯示主題切換器（設為 false 即固定單一主題）
     showThemeSwitcher: false
   },
 
-  // ── 左側畫報封面（手機版自動轉為橫幅封面）────────────────
   profile: {
-    // 豎排日系編輯標記
     verticalLabel: "夢幻鳥巢 ╱ 個人檔案",
-    // 自訂封面海報（留空 "" 會依主題自動套用內建風景畫報）
     posterImage: "./assets/images/cover.webp",
-    // 封面裁切對焦點（可填 CSS object-position，例如 "50% 50%"）
     posterPosition: "50% 50%",
     posterPositionMobile: "50% 50%",
     posterAlt: "鳥｜飛鳥封面插畫",
@@ -61,16 +29,13 @@ window.SITE_CONFIG = {
     tagline: "沒有理由不喜歡巡海游俠哇……\n崩鐵的某機甲牛仔的同事兼女友"
   },
 
-  // ── 右側四章節內容（01 自介 / 02 坑單 / 03 須知 / 04 連結）──
   chapters: {
-    // 01 ABOUT ME
     about: {
       code: "01",
       navLabel: "自介",
       title: "ABOUT ME",
       subtitle: "沒有雷任何坑，你不拒我我就不拒你ˊˋ",
 
-      // 優先注意事項卡片（置頂提醒）
       notice: {
         title: "進入鳥巢前優先注意事項！",
         badge: "波提歐｜實彈空膛｜硝煙組｜X",
@@ -102,7 +67,6 @@ window.SITE_CONFIG = {
       ]
     },
 
-    // 02 坑單（三層式整理：主要活躍 / 作品推角 / 其他看過，支援分類篩選）
     likes: {
       code: "02",
       navLabel: "坑單",
@@ -120,7 +84,6 @@ window.SITE_CONFIG = {
         watched: { title: "其他看過作品", en: "WATCHED" }
       },
       items: [
-        // 主要活躍（4 部）
         {
           label: "崩壞：星穹鐵道",
           category: "active",
@@ -147,7 +110,6 @@ window.SITE_CONFIG = {
           note: "入坑起點\n主推逐火十三英傑"
         },
 
-        // 作品推角（10 部，依媒介排序）
         {
           label: "排球少年",
           category: "oshi",
@@ -209,7 +171,6 @@ window.SITE_CONFIG = {
           note: "主吃靖蘇\n主推蒙摯 / 穆青\n副推飛流 / 藺晨"
         },
 
-        // 其他看過（8 部；補上 note 後會自動升級到上方「作品與推角」）
         { label: "進擊的巨人", category: "watched", note: "" },
         { label: "我推的孩子", category: "watched", note: "" },
         { label: "刀劍神域", category: "watched", note: "" },
@@ -222,14 +183,12 @@ window.SITE_CONFIG = {
       footerNote: "有蠻多ㄉ還在慢慢整理但基本都有看過 原諒我吧我放一個就要打開電腦TT"
     },
 
-    // 03 夢向（波提歐 × 飛鳥專屬頁）
     yume: {
       code: "03",
       navLabel: "夢向",
       title: "YUME ARCHIVE",
       subtitle: "波提歐 × 飛鳥｜實彈空膛｜硝煙組",
 
-      // 雙人主卡片
       pairCard: {
         title: "BOOTHILL × RULETKA",
         subtitle: "波提歐 × 飛鳥",
@@ -237,7 +196,6 @@ window.SITE_CONFIG = {
         motto: "沒有理由不喜歡巡海游俠哇……只想要在自己的夢幻鳥巢快樂的過活。"
       },
 
-      // 雙欄角色 / 夢主設定卡
       profiles: [
         {
           role: "CANON",
@@ -273,7 +231,6 @@ window.SITE_CONFIG = {
       footerNote: "想了解我家可以踹開我家大門留言（置頂） ✦"
     },
 
-    // 04 須知（雷點 / 你可能不喜歡的 / 安定名單）
     note: {
       code: "04",
       navLabel: "須知",
@@ -297,7 +254,6 @@ window.SITE_CONFIG = {
         "熟識後會稱呼你寶寶老婆"
       ],
 
-      // 安定 / 偏愛名單（空陣列會自動隱藏，之後有新增直接填進去即可）
       stability: {
         title: "安定 / 偏愛",
         note: "我安定你 ≠ 你安定我",
@@ -319,8 +275,6 @@ window.SITE_CONFIG = {
           {
             title: "偏愛",
             items: [
-              // 之後想新增偏愛對象，取消註解填寫即可：
-              // "角色 / 名稱"
             ]
           }
         ]
@@ -329,7 +283,6 @@ window.SITE_CONFIG = {
       footerNote: "沒有雷任何坑，你不拒我我就不拒你ˊˋ"
     },
 
-    // 05 連結、入巢邀請、相簿預留位與圖片感謝
     links: {
       code: "05",
       navLabel: "連結",
@@ -345,11 +298,6 @@ window.SITE_CONFIG = {
               url: "https://www.facebook.com/share/1FuRHtAc7z/?mibextid=wwXIfr",
               icon: "facebook"
             }
-            // 之後想新增其他平台或一鍵複製帳號，取消註解修改即可：
-            // { label: "Plurk 噗浪", sublabel: "@你的ID", url: "https://www.plurk.com/", icon: "plurk" },
-            // { label: "Instagram", sublabel: "@你的ID", url: "https://www.instagram.com/", icon: "instagram" },
-            // { label: "X (Twitter)", sublabel: "@你的ID", url: "https://x.com/", icon: "x" },
-            // { label: "Discord", sublabel: "點擊複製 ID", copyText: "你的DiscordID", icon: "discord" }
           ]
         }
       ],
@@ -367,12 +315,8 @@ window.SITE_CONFIG = {
         imageTitle: "入巢邀請"
       },
 
-      // 圖片預留相簿（之後把圖片放到 assets/images/ 再填進下面即可自動顯示 3 欄相簿）
       galleryTitle: "夢幻鳥巢相簿",
       gallery: [
-        // { src: "./assets/images/pic1.png", caption: "©️ 繪師署名" },
-        // { src: "./assets/images/pic2.png", caption: "©️ 繪師署名" },
-        // { src: "./assets/images/pic3.png", caption: "©️ 繪師署名" }
       ],
 
       creditsTitle: "圖片感謝",
@@ -383,7 +327,6 @@ window.SITE_CONFIG = {
     }
   },
 
-  // ── 頁尾文字 ────────────────────────────────────────────
   footer: {
     text: "© 2026 鳥｜飛鳥 · 夢幻鳥巢"
   }

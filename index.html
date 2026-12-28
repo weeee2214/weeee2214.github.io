@@ -18,15 +18,13 @@
   <link rel="stylesheet" href="./assets/style.css">
 </head>
 <body>
-  <!-- 輕量環境光影微粒畫布 -->
+
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
-  <!-- 畫報外框與版面舞台 -->
   <div class="app-frame">
-    <!-- 頂部期刊資訊列（期數、即時時鐘、光影模式切換） -->
+
     <header class="top-bar" id="top-bar"></header>
 
-    <!-- 雙聯畫報主舞台（左側海報封面 + 右側層疊互動書頁） -->
     <main class="stage-shell">
       <div class="zine-stage" id="zine-stage">
         <aside class="poster-spine" id="poster-spine" aria-label="個人封面畫報"></aside>
@@ -43,17 +41,13 @@
       </div>
     </main>
 
-    <!-- 頁尾署名 -->
     <footer class="site-footer" id="site-footer"></footer>
   </div>
 
-  <!-- 手機版懸浮毛玻璃底部章節 Dock -->
   <nav class="mobile-dock" id="mobile-dock" aria-label="行動版章節切換"></nav>
 
-  <!-- 複製成功提示 -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- 圖片放大檢視燈箱（相簿填入圖片後點擊開啟） -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox__backdrop" data-lightbox-close></div>
     <div class="lightbox__dialog">
@@ -67,7 +61,7 @@
   </div>
 
   <noscript>
-    <div class="noscript-banner">請開啟瀏覽器的 JavaScript 功能，以完整體驗個人檔案誌互動內容。</div>
+    <div class="noscript-banner">請開啟瀏覽器的 JavaScript 功能，以完整體驗本頁互動內容。</div>
   </noscript>
 
   <script src="./config.js"></script>

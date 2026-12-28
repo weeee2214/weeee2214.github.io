@@ -1,14 +1,8 @@
-/* ============================================================
- *  日系現代畫報 × 層疊毛玻璃自介誌（assets/style.css）
- *  三套光影主題：morning（預設）| dusk | midnight
- * ============================================================ */
-
 :root {
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
   --font-serif: "Shippori Mincho", "Noto Serif TC", "Songti TC", Georgia, serif;
   --font-mono: "DM Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
 
-  /* 預設光影：日和粉彩（morning） */
   --bg-base: #fdf9f6;
   --bg-glow-1: rgba(252, 214, 228, 0.58);
   --bg-glow-2: rgba(204, 232, 255, 0.56);
@@ -47,7 +41,6 @@
   --toast-ink: #ffffff;
 }
 
-/* ── 光影主題：暮光粉彩（dusk）───────────────────────────── */
 html[data-theme="dusk"] {
   --bg-base: #1f1e2b;
   --bg-glow-1: rgba(196, 130, 166, 0.34);
@@ -87,7 +80,6 @@ html[data-theme="dusk"] {
   --toast-ink: #2c232d;
 }
 
-/* ── 光影主題：星夜靜謐（midnight）───────────────────────── */
 html[data-theme="midnight"] {
   --bg-base: #131722;
   --bg-glow-1: rgba(110, 148, 224, 0.28);
@@ -127,7 +119,6 @@ html[data-theme="midnight"] {
   --toast-ink: #172033;
 }
 
-/* ── 基礎重設 ────────────────────────────────────────────── */
 *,
 *::before,
 *::after {
@@ -186,7 +177,6 @@ button {
   flex-shrink: 0;
 }
 
-/* ── 環境光影微粒畫布 ────────────────────────────────────── */
 #ambient-canvas {
   position: fixed;
   inset: 0;
@@ -196,7 +186,6 @@ button {
   pointer-events: none;
 }
 
-/* ── 外層畫報框架（app-frame）────────────────────────────── */
 .app-frame {
   position: relative;
   z-index: 1;
@@ -212,7 +201,6 @@ button {
     max(28px, env(safe-area-inset-left));
 }
 
-/* ── 頂部期刊資訊列 ──────────────────────────────────────── */
 .top-bar {
   display: flex;
   align-items: center;
@@ -323,7 +311,6 @@ button {
   box-shadow: 0 2px 8px -3px rgba(48, 34, 46, 0.22);
 }
 
-/* ── 主舞台（雙聯非對稱畫報）─────────────────────────────── */
 .stage-shell {
   flex: 1;
   display: flex;
@@ -339,7 +326,6 @@ button {
   align-items: stretch;
 }
 
-/* ── 左側藝術海報封面（poster-spine：上方畫幅 + 下方資訊座）── */
 .poster-spine {
   position: sticky;
   top: 24px;
@@ -458,7 +444,6 @@ button {
   color: rgba(255, 255, 255, 0.9);
 }
 
-/* ── 右側層疊互動書頁（deck-column）──────────────────────── */
 .deck-column {
   min-width: 0;
   display: flex;
@@ -513,7 +498,6 @@ button {
   transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
-/* 桌面章節頂部導覽列 */
 .chapter-nav {
   display: grid;
   grid-template-columns: repeat(var(--chapter-count, 5), minmax(0, 1fr));
@@ -585,7 +569,6 @@ button {
   transform: scaleX(1);
 }
 
-/* 章節內容視窗與翻頁動畫 */
 .deck-viewport {
   flex: 1;
   padding: 28px 32px 24px;
@@ -615,7 +598,6 @@ button {
   to { opacity: 1; transform: translateX(0); }
 }
 
-/* 章節共用標題 */
 .chapter-head {
   display: flex;
   align-items: flex-end;
@@ -652,7 +634,6 @@ button {
   text-align: right;
 }
 
-/* ── 01 ABOUT ────────────────────────────────────────────── */
 .notice-card {
   margin-bottom: 18px;
   padding: 14px 16px;
@@ -788,7 +769,6 @@ button {
   word-break: break-word;
 }
 
-/* 鳥巢小語自動漸變輪播 */
 .quote-rotator {
   width: 100%;
   padding: 13px 16px 14px;
@@ -884,7 +864,6 @@ button {
   transform: translateY(5px);
 }
 
-/* ── 02 LIKES（三層式坑單目錄 + 推角標記）───────────────── */
 .filter-row {
   display: flex;
   flex-wrap: wrap;
@@ -1116,7 +1095,6 @@ button {
   color: var(--ink-secondary);
 }
 
-/* ── 03 NOTE（WELCOME vs BOUNDARY 雙欄）─────────────────── */
 .guide-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1189,7 +1167,6 @@ button {
 .guide-box--boundary .num-idx { color: var(--rose-ink); }
 .guide-box--neutral .num-idx { color: var(--ink-muted); }
 
-/* 安定 / 偏愛名單 */
 .stability-section {
   margin-top: 18px;
   padding-top: 16px;
@@ -1269,7 +1246,6 @@ button {
   text-align: center;
 }
 
-/* ── 04 LINKS（雙欄細線矩陣）─────────────────────────────── */
 .links-section + .links-section {
   margin-top: 18px;
 }
@@ -1294,7 +1270,6 @@ button {
   grid-template-columns: 1fr;
 }
 
-/* 入巢邀請卡、預留相簿與圖片感謝 */
 .closing-card {
   margin-top: 18px;
   padding: 16px 18px;
@@ -1537,7 +1512,6 @@ button {
   color: var(--sage-ink);
 }
 
-/* ── 底部雜誌翻頁列 ──────────────────────────────────────── */
 .deck-pager {
   display: flex;
   align-items: center;
@@ -1582,7 +1556,6 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
-/* ── 頁尾署名 ────────────────────────────────────────────── */
 .site-footer {
   padding-top: 12px;
   border-top: 1px solid var(--line);
@@ -1601,12 +1574,10 @@ button {
   opacity: 0.75;
 }
 
-/* ── 手機版懸浮毛玻璃底部 Dock（桌面隱藏）─────────────────── */
 .mobile-dock {
   display: none;
 }
 
-/* ── Toast 通知 ──────────────────────────────────────────── */
 .toast {
   position: fixed;
   left: 50%;
@@ -1646,7 +1617,6 @@ button {
   font-size: 0.9rem;
 }
 
-/* ── 響應式：中等桌面寬度防擠壓（<= 1040px）────────────── */
 @media (max-width: 1040px) {
   .links-grid,
   .guide-grid,
@@ -1655,7 +1625,6 @@ button {
   }
 }
 
-/* ── 響應式：平板與手機（< 860px）────────────────────────── */
 @media (max-width: 859px) {
   .app-frame {
     padding:
@@ -1818,7 +1787,6 @@ button {
     display: none;
   }
 
-  /* 懸浮底部章節 Dock */
   .mobile-dock {
     position: fixed;
     left: 50%;
@@ -1932,7 +1900,6 @@ button {
   }
 }
 
-/* ── 03 YUME 夢向專屬頁 ──────────────────────────────────── */
 .yume-pair-card {
   margin-bottom: 16px;
   padding: 18px 20px;
@@ -2175,7 +2142,6 @@ button {
   color: var(--ink-secondary);
 }
 
-/* 可點擊放大相簿按鈕 */
 .gallery-thumb__btn {
   appearance: none;
   display: block;
@@ -2204,7 +2170,6 @@ button {
   padding: 8px;
 }
 
-/* 圖片放大檢視燈箱 */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -2295,7 +2260,6 @@ button {
   }
 }
 
-/* ── 減少動態偏好設定 ────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
