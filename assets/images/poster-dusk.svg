@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="880" viewBox="0 0 640 880" preserveAspectRatio="xMidYMid slice" role="img" aria-label="暮光星海畫報插畫">
+  <defs>
+    <linearGradient id="pdSky" x1="0%" y1="0%" x2="18%" y2="100%">
+      <stop offset="0%" stop-color="#171A2E"/>
+      <stop offset="28%" stop-color="#2E2E52"/>
+      <stop offset="52%" stop-color="#6A537E"/>
+      <stop offset="70%" stop-color="#BE83A0"/>
+      <stop offset="78%" stop-color="#EDB9B8"/>
+      <stop offset="100%" stop-color="#1F1D32"/>
+    </linearGradient>
+    <linearGradient id="pdSea" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EAB6B9"/>
+      <stop offset="18%" stop-color="#8C6B94"/>
+      <stop offset="58%" stop-color="#342E50"/>
+      <stop offset="100%" stop-color="#141422"/>
+    </linearGradient>
+    <radialGradient id="pdMoonGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFF4DA" stop-opacity="0.85"/>
+      <stop offset="40%" stop-color="#F7C4D8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#F7C4D8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pdHorizon" cx="50%" cy="62%" r="48%">
+      <stop offset="0%" stop-color="#FFE6D4" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#6A537E" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pdBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <!-- 暮光天空與海平面 -->
+  <rect width="640" height="560" fill="url(#pdSky)"/>
+  <rect width="640" height="560" fill="url(#pdHorizon)"/>
+  <rect x="0" y="560" width="640" height="320" fill="url(#pdSea)"/>
+
+  <!-- 細膩光環與新月 -->
+  <circle cx="320" cy="264" r="144" fill="none" stroke="#FFE9F0" stroke-opacity="0.26" stroke-width="1.1"/>
+  <circle cx="320" cy="264" r="168" fill="none" stroke="#FFE9F0" stroke-opacity="0.14" stroke-width="1" stroke-dasharray="4 8"/>
+
+  <circle cx="320" cy="264" r="118" fill="url(#pdMoonGlow)"/>
+  <path d="M336 218 C306 218 286 240 288 268 C290 294 314 312 342 306 C318 298 306 278 306 258 C306 238 318 224 336 218 Z"
+        fill="#FFF3D4"/>
+
+  <!-- 輕柔星塵 -->
+  <g fill="#FFF9F6">
+    <circle cx="112" cy="96" r="1.6" opacity="0.82"/>
+    <circle cx="218" cy="146" r="1.2" opacity="0.65"/>
+    <circle cx="446" cy="108" r="1.7" opacity="0.84"/>
+    <circle cx="548" cy="176" r="1.3" opacity="0.68"/>
+    <circle cx="136" cy="276" r="1.1" opacity="0.54"/>
+    <circle cx="508" cy="304" r="1.5" opacity="0.72"/>
+    <circle cx="88" cy="378" r="1.2" opacity="0.5"/>
+    <circle cx="404" cy="186" r="1.1" opacity="0.58"/>
+    <circle cx="242" cy="396" r="1.2" opacity="0.48"/>
+    <circle cx="568" cy="382" r="1.2" opacity="0.46"/>
+    <path d="M446 98 l1.6 8.4 l8.4 1.6 l-8.4 1.6 l-1.6 8.4 l-1.6 -8.4 l-8.4 -1.6 l8.4 -1.6 z" opacity="0.88"/>
+    <path d="M112 88 l1.4 6.6 l6.6 1.4 l-6.6 1.4 l-1.4 6.6 l-1.4 -6.6 l-6.6 -1.4 l6.6 -1.4 z" opacity="0.8"/>
+  </g>
+  <!-- 微亮流星 -->
+  <line x1="120" y1="158" x2="236" y2="226" stroke="#FFEBF2" stroke-width="1.3" stroke-linecap="round" opacity="0.5"/>
+  <circle cx="236" cy="226" r="2" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- 暮色雲帶 -->
+  <g filter="url(#pdBlur)">
+    <ellipse cx="180" cy="494" rx="220" ry="34" fill="#F6CCD8" opacity="0.42"/>
+    <ellipse cx="486" cy="472" rx="210" ry="30" fill="#FFE0D6" opacity="0.46"/>
+    <ellipse cx="320" cy="542" rx="280" ry="26" fill="#FFD3CC" opacity="0.34"/>
+  </g>
+
+  <!-- 海平線細線與星月波光倒影 -->
+  <line x1="0" y1="560" x2="640" y2="560" stroke="#FFE9E2" stroke-opacity="0.58" stroke-width="1.2"/>
+  <ellipse cx="320" cy="574" rx="116" ry="22" fill="#FFE4DD" opacity="0.28" filter="url(#pdBlur)"/>
+  <g fill="#FFF0E4" opacity="0.62">
+    <rect x="256" y="572" width="128" height="2.8" rx="1.4"/>
+    <rect x="276" y="588" width="88" height="2.4" rx="1.2" opacity="0.85"/>
+    <rect x="242" y="608" width="156" height="2.2" rx="1.1" opacity="0.68"/>
+    <rect x="282" y="630" width="76" height="2" rx="1" opacity="0.52"/>
+    <rect x="268" y="654" width="104" height="1.8" rx="0.9" opacity="0.38"/>
+    <rect x="292" y="680" width="56" height="1.6" rx="0.8" opacity="0.26"/>
+  </g>
+
+  <!-- 遠方微小水波紋 -->
+  <g fill="#F8D2E2" opacity="0.2">
+    <rect x="44" y="602" width="76" height="1.5" rx="0.75"/>
+    <rect x="506" y="622" width="88" height="1.5" rx="0.75"/>
+    <rect x="116" y="662" width="94" height="1.4" rx="0.7"/>
+    <rect x="436" y="692" width="74" height="1.4" rx="0.7"/>
+  </g>
+</svg>

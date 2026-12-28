@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="880" viewBox="0 0 640 880" preserveAspectRatio="xMidYMid slice" role="img" aria-label="日和晨光畫報插畫">
+  <defs>
+    <linearGradient id="pmSky" x1="0%" y1="0%" x2="24%" y2="100%">
+      <stop offset="0%" stop-color="#B9DBF7"/>
+      <stop offset="30%" stop-color="#DFEFFD"/>
+      <stop offset="56%" stop-color="#FFF4EC"/>
+      <stop offset="78%" stop-color="#FCE0E8"/>
+      <stop offset="100%" stop-color="#D89FB3"/>
+    </linearGradient>
+    <radialGradient id="pmSun" cx="28%" cy="22%" r="54%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96"/>
+      <stop offset="36%" stop-color="#FFF4E4" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#FCE3EC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="pmCloudTop" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.98"/>
+      <stop offset="68%" stop-color="#FFF4F0" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#F2C8D6" stop-opacity="0.62"/>
+    </linearGradient>
+    <linearGradient id="pmCloudMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFDFE" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#E7C2D4" stop-opacity="0.54"/>
+    </linearGradient>
+    <linearGradient id="pmHillFar" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#C9A8C0" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#8A6E86" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="pmHillNear" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8F738B" stop-opacity="0.76"/>
+      <stop offset="100%" stop-color="#4A3A48" stop-opacity="0.92"/>
+    </linearGradient>
+    <linearGradient id="pmCurtain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="62%" stop-color="#FFF6F8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FCE4EC" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="pmBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="pmSoft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  <!-- 晨光粉彩天空 -->
+  <rect width="640" height="880" fill="url(#pmSky)"/>
+  <rect width="640" height="880" fill="url(#pmSun)"/>
+
+  <!-- 溫柔斜射陽光光束 -->
+  <g fill="#FFFFFF" fill-opacity="0.24">
+    <polygon points="30,0 210,0 560,880 280,880"/>
+    <polygon points="290,0 365,0 640,680 560,680"/>
+  </g>
+
+  <!-- 層疊高聳的積雨雲 -->
+  <g fill="url(#pmCloudTop)">
+    <path d="M120 490 C124 432 178 400 226 420 C248 354 328 338 380 384 C412 320 502 316 544 374 C582 364 624 386 640 426 L640 570 L120 570 Z"/>
+  </g>
+  <g fill="url(#pmCloudMid)" opacity="0.9">
+    <path d="M-20 564 C18 504 92 488 142 518 C176 462 262 458 298 506 C348 470 428 484 456 534 C508 500 590 510 640 562 L640 680 L-20 680 Z"/>
+  </g>
+
+  <!-- 遠方日系薄霧稜線 -->
+  <path d="M0 646 Q150 584 316 626 Q486 668 640 606 L640 880 L0 880 Z" fill="url(#pmHillFar)"/>
+  <rect x="0" y="616" width="640" height="86" fill="#FFE6ED" opacity="0.18" filter="url(#pmBlur)"/>
+  <path d="M0 704 Q190 656 392 706 Q532 740 640 688 L640 880 L0 880 Z" fill="url(#pmHillNear)"/>
+
+  <!-- 畫室細窗框與微風白紗光影 -->
+  <path d="M0 0 L176 0 Q138 190 198 372 Q144 484 82 596 L0 596 Z" fill="url(#pmCurtain)"/>
+  <g stroke="#FFFFFF" stroke-opacity="0.46" stroke-width="1.5" fill="none">
+    <line x1="0" y1="312" x2="640" y2="312"/>
+    <line x1="516" y1="0" x2="516" y2="880" stroke-opacity="0.32"/>
+  </g>
+
+  <!-- 細微日系海報幾何光環 -->
+  <circle cx="320" cy="306" r="146" fill="none" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.2"/>
+  <circle cx="320" cy="306" r="168" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 8"/>
+
+  <!-- 飄落的櫻花瓣與晨光塵點 -->
+  <g filter="url(#pmSoft)" opacity="0.82">
+    <ellipse cx="144" cy="186" rx="11" ry="5" transform="rotate(-28 144 186)" fill="#FFC4D8"/>
+    <ellipse cx="458" cy="148" rx="9" ry="4.2" transform="rotate(24 458 148)" fill="#FFD3E2"/>
+    <ellipse cx="520" cy="284" rx="12" ry="5.5" transform="rotate(-18 520 284)" fill="#FFC0D4"/>
+    <ellipse cx="222" cy="406" rx="8" ry="3.6" transform="rotate(34 222 406)" fill="#FFE0EB"/>
+    <ellipse cx="386" cy="260" rx="7" ry="3.2" transform="rotate(-32 386 260)" fill="#FFC9DC"/>
+    <ellipse cx="96" cy="492" rx="10" ry="4.4" transform="rotate(16 96 492)" fill="#FFD5E4"/>
+  </g>
+  <g fill="#FFFFFF">
+    <circle cx="196" cy="136" r="2.2" opacity="0.85"/>
+    <circle cx="408" cy="196" r="1.8" opacity="0.72"/>
+    <circle cx="298" cy="242" r="2.4" opacity="0.8"/>
+    <circle cx="536" cy="422" r="2" opacity="0.7"/>
+    <path d="M408 186 l1.4 8.6 l8.6 1.4 l-8.6 1.4 l-1.4 8.6 l-1.4 -8.6 l-8.6 -1.4 l8.6 -1.4 z" opacity="0.86"/>
+  </g>
+</svg>
